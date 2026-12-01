@@ -939,6 +939,8 @@ pat: {
     }
   };
 
+  const originalContent = new WeakMap();
+
   function getLang(){
     const params = new URLSearchParams(location.search);
     const l = (params.get('lang') || 'fr').toLowerCase();
@@ -983,6 +985,7 @@ function applyLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     const val = lookup(dict, key);
+    if (!originalContent.has(el)) originalContent.set(el, el.innerHTML);
 
     if (val !== null && typeof val === 'string') {
       // Si la valeur contient des balises HTML, on utilise innerHTML
@@ -991,6 +994,8 @@ function applyLang(lang) {
       } else {
         el.textContent = val;
       }
+    } else {
+      el.innerHTML = originalContent.get(el);
     }
   });
 

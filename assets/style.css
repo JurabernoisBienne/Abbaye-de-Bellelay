@@ -296,6 +296,8 @@ body{
   object-fit:cover;
   display:block;
 }
+.card-img-duo{display:flex;gap:4px}
+.card-img-duo .card-img{width:50%;min-width:0}
 .card-body{
   padding:18px;
   display:flex;

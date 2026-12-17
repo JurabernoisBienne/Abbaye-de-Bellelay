@@ -328,7 +328,7 @@ function onDocFocus(e){
         }
         body += `\nTarif indicatif: 90.- à 130.- / personne / jour\n`;
 
-        const mailto = `mailto:denis.beer@jb-b.ch?subject=${subject}&body=${encodeURIComponent(body)}`;
+        const mailto = `mailto:contact@abbaye-de-bellelay.ch?subject=${subject}&body=${encodeURIComponent(body)}`;
         // open mailto
         window.location.href = mailto;
         // show confirmation message
@@ -350,7 +350,7 @@ function onDocFocus(e){
         for(const [k,v] of data.entries()){
           body += `${k}: ${v}\n`;
         }
-        const mailto = `mailto:denis.beer@jb-b.ch?subject=${subject}&body=${encodeURIComponent(body)}`;
+        const mailto = `mailto:contact@abbaye-de-bellelay.ch?subject=${subject}&body=${encodeURIComponent(body)}`;
         window.location.href = mailto;
         const msg = qs('#contact-msg');
         if(msg){
